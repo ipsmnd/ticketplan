@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TicketPlan Travel</title>
+  <meta name="description" content="TicketPlan — luxury travel packages, hot deals and top destinations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg tp-nav fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+      <span class="brand-mark"><i class="bi bi-send-fill"></i></span>
+      <span class="brand-text">
+        <strong>TicketPlan</strong>
+        <small>Your Journey, Our Passion</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Packages Tour</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#deals">Europe Tours</a></li>
+            <li><a class="dropdown-item" href="#deals">Asia Tours</a></li>
+            <li><a class="dropdown-item" href="#deals">Middle East Tours</a></li>
+            <li><a class="dropdown-item" href="#deals">Honeymoon Packages</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Last Minute</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#deals">This Weekend</a></li>
+            <li><a class="dropdown-item" href="#deals">Next 7 Days</a></li>
+            <li><a class="dropdown-item" href="#deals">Flash Sale</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Family Holiday</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#destinations">Beach Holidays</a></li>
+            <li><a class="dropdown-item" href="#destinations">Theme Parks</a></li>
+            <li><a class="dropdown-item" href="#destinations">Cultural Trips</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pages</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#why">About Us</a></li>
+            <li><a class="dropdown-item" href="#reviews">Reviews</a></li>
+            <li><a class="dropdown-item" href="#newsletter">Newsletter</a></li>
+            <li><a class="dropdown-item" href="#contact">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="d-flex flex-wrap align-items-center gap-2 nav-actions">
+        <a href="tel:+18001234567" class="btn btn-phone"><i class="bi bi-telephone-fill"></i> <span class="ph-txt">+1 800 123 4567</span></a>
+        <button class="btn btn-wish position-relative" id="wishBtn" aria-label="Wishlist">
+          <i class="bi bi-heart"></i><span class="wish-count" id="wishCount">0</span>
+        </button>
+        <button class="btn btn-grad" data-bs-toggle="modal" data-bs-target="#signInModal"><i class="bi bi-person-fill"></i> Sign In</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="hero-bg media" data-scene="skyline" data-sky="dusk" data-img="1499856871958-5b9627545d1a" data-w="1800"></div>
+  <div class="hero-shade"></div>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 hero-copy">
+        <h1>Explore<br>Beautiful World<br><span>With Us</span></h1>
+        <p>Let us take you on the best journey of your life. Explore breathtaking places with our exclusive travel packages.</p>
+        <a href="#deals" class="btn btn-grad btn-lg btn-discover">Discover Now <span class="arrow"><i class="bi bi-arrow-right"></i></span></a>
+      </div>
+      <div class="col-lg-7">
+        <div class="hero-cards" id="heroCards"><!-- rendered by JS --></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= SEARCH ================= -->
+<section class="search-wrap">
+  <div class="container">
+    <form class="search-box" id="searchForm" autocomplete="off" novalidate>
+      <div class="s-field">
+        <label for="where"><i class="bi bi-geo-alt"></i> Where to?</label>
+        <input type="text" id="where" class="form-control" placeholder="Search destination" list="placeList">
+        <datalist id="placeList"></datalist>
+      </div>
+      <div class="s-field">
+        <label for="checkIn"><i class="bi bi-calendar-event"></i> Check In</label>
+        <input type="date" id="checkIn" class="form-control">
+      </div>
+      <div class="s-field">
+        <label for="checkOut"><i class="bi bi-calendar-check"></i> Check Out</label>
+        <input type="date" id="checkOut" class="form-control">
+      </div>
+      <div class="s-field position-relative">
+        <label for="travelersBtn"><i class="bi bi-person"></i> Travelers</label>
+        <button type="button" class="form-control text-start travelers-btn" id="travelersBtn" aria-expanded="false">
+          <span id="travelersText">2 Adults, 1 Child</span><i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="travelers-pop" id="travelersPop">
+          <div class="t-row" data-key="adults"><div><strong>Adults</strong><small>Age 13+</small></div><div class="counter"><button type="button" class="minus" aria-label="Fewer adults">−</button><span>2</span><button type="button" class="plus" aria-label="More adults">+</button></div></div>
+          <div class="t-row" data-key="children"><div><strong>Children</strong><small>Age 2–12</small></div><div class="counter"><button type="button" class="minus" aria-label="Fewer children">−</button><span>1</span><button type="button" class="plus" aria-label="More children">+</button></div></div>
+          <div class="t-row" data-key="rooms"><div><strong>Rooms</strong><small>Max 5</small></div><div class="counter"><button type="button" class="minus" aria-label="Fewer rooms">−</button><span>1</span><button type="button" class="plus" aria-label="More rooms">+</button></div></div>
+          <button type="button" class="btn btn-grad w-100 mt-2" id="travelersDone">Done</button>
+        </div>
+      </div>
+      <div class="s-field s-submit">
+        <button type="submit" class="btn btn-grad w-100"><i class="bi bi-search"></i> Search</button>
+      </div>
+      <div class="s-error" id="searchError" role="alert"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= HOT DEALS ================= -->
+<section class="section" id="deals">
+  <div class="container">
+    <div class="section-head with-nav">
+      <div>
+        <h2><i class="bi bi-fire text-fire"></i> Hot Deals</h2>
+        <p>Fine up your savings with our hot deals</p>
+      </div>
+      <div class="carousel-nav">
+        <button class="nav-arrow" id="dealPrev" aria-label="Previous deals"><i class="bi bi-arrow-left"></i></button>
+        <button class="nav-arrow" id="dealNext" aria-label="Next deals"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="filter-note" id="filterNote"></div>
+    <div class="deal-track" id="dealTrack" tabindex="0" aria-label="Hot deals"><!-- rendered by JS --></div>
+    <p class="sample-note">Sample prices and packages for this template.</p>
+  </div>
+</section>
+
+<!-- ================= TOP DESTINATIONS ================= -->
+<section class="section pt-0" id="destinations">
+  <div class="container">
+    <div class="section-head">
+      <h2><i class="bi bi-airplane-fill"></i> Top Destination</h2>
+      <p>Experience the world's top destinations like never before</p>
+    </div>
+    <div class="dest-grid" id="destGrid"><!-- rendered by JS --></div>
+    <div class="text-center mt-4">
+      <button class="btn btn-grad btn-pill" id="viewAllBtn">View All Destinations <i class="bi bi-arrow-right-circle-fill"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY US ================= -->
+<section class="section pt-0" id="why">
+  <div class="container">
+    <div class="why-band">
+      <div class="why-bg media" data-scene="balloons" data-sky="gold" data-img="1641128324972-af3212f0f6bd" data-w="1600"></div>
+      <div class="why-shade"></div>
+      <div class="position-relative">
+        <h2 class="why-title"><i class="bi bi-map"></i> Why Travel With Us?</h2>
+        <div class="row g-3 g-lg-4">
+          <div class="col-6 col-lg-3"><div class="why-card"><span class="why-ic"><i class="bi bi-shield-check"></i></span><div><h3>Best Price Guarantee</h3><p>Get the best prices with no hidden fees.</p></div></div></div>
+          <div class="col-6 col-lg-3"><div class="why-card"><span class="why-ic"><i class="bi bi-headset"></i></span><div><h3>24/7 Customer Support</h3><p>We're here to help you anytime.</p></div></div></div>
+          <div class="col-6 col-lg-3"><div class="why-card"><span class="why-ic"><i class="bi bi-ticket-perforated"></i></span><div><h3>Easy &amp; Fast Booking</h3><p>Book your dream trip in just a few clicks.</p></div></div></div>
+          <div class="col-6 col-lg-3"><div class="why-card"><span class="why-ic"><i class="bi bi-award"></i></span><div><h3>Trusted by Thousands</h3><p>Join thousands of happy travelers worldwide.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="section pt-0" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2><i class="bi bi-chat-heart-fill"></i> What Travelers Say</h2>
+      <p>Stories from journeys planned with us</p>
+    </div>
+    <div class="row g-4" id="reviewRow"><!-- rendered by JS --></div>
+    <p class="sample-note text-center">Placeholder reviews — replace them with your own customers' reviews.</p>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="section pt-0" id="newsletter">
+  <div class="container">
+    <div class="news-band">
+      <div class="d-flex align-items-center gap-3">
+        <span class="news-ic"><i class="bi bi-envelope-paper"></i></span>
+        <div>
+          <h2>Subscribe to our newsletter</h2>
+          <p>Get the latest deals, travel tips &amp; exclusive offers.</p>
+        </div>
+      </div>
+      <form class="news-form" id="newsForm" novalidate>
+        <label for="newsEmail" class="visually-hidden">Email address</label>
+        <input type="email" id="newsEmail" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+        <div class="news-msg" id="newsMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 mb-3" href="#home">
+          <span class="brand-mark"><i class="bi bi-send-fill"></i></span>
+          <span class="brand-text"><strong>TicketPlan</strong><small>Your Journey, Our Passion</small></span>
+        </a>
+        <p class="f-about">Escape the ordinary with unforgettable travel experiences crafted just for you.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook" class="fb"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="ig"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter" class="tw"><i class="bi bi-twitter"></i></a>
+          <a href="#" aria-label="YouTube" class="yt"><i class="bi bi-youtube"></i></a>
+          <a href="#" aria-label="Pinterest" class="pin"><i class="bi bi-pinterest"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 f-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#deals">Packages Tour</a></li>
+          <li><a href="#deals">Last Minute</a></li>
+          <li><a href="#destinations">Family Holiday</a></li>
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 f-col">
+        <h4>Top Destinations</h4>
+        <ul id="footerDest"></ul>
+      </div>
+      <div class="col-md-6 col-lg-4 f-col">
+        <h4>Contact Us</h4>
+        <ul class="f-contact">
+          <li><i class="bi bi-telephone"></i> +1 800 123 4567</li>
+          <li><i class="bi bi-envelope"></i> info@ticketplan.com</li>
+          <li><i class="bi bi-geo-alt"></i> 123 Travel Street,<br>New York, USA 10001</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="year">2026</span> TicketPlan. All Rights Reserved.</span>
+      <span><a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a></span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="modal fade" id="bookModal" tabindex="-1" aria-labelledby="bookTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content tp-modal">
+      <div class="row g-0">
+        <div class="col-md-5 book-visual">
+          <div class="media" id="bookMedia"></div>
+          <div class="book-visual-txt">
+            <span class="badge-off" id="bookOff"></span>
+            <h3 id="bookPlace"></h3>
+            <p id="bookMeta"></p>
+            <div class="book-price" id="bookPrice"></div>
+          </div>
+        </div>
+        <div class="col-md-7 p-4">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h2 class="modal-title" id="bookTitle">Book your trip</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="bookForm" novalidate>
+            <div class="mb-3"><label class="form-label" for="bName">Full name</label><input class="form-control" id="bName" required></div>
+            <div class="mb-3"><label class="form-label" for="bEmail">Email</label><input type="email" class="form-control" id="bEmail" required></div>
+            <div class="row g-3 mb-3">
+              <div class="col-6"><label class="form-label" for="bDate">Departure</label><input type="date" class="form-control" id="bDate" required></div>
+              <div class="col-6"><label class="form-label" for="bPeople">Travelers</label><select class="form-select" id="bPeople"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+            </div>
+            <div class="book-total">Estimated total <strong id="bookTotal">$0</strong></div>
+            <button type="submit" class="btn btn-grad w-100 mt-3">Request Booking</button>
+          </form>
+          <div class="book-done" id="bookDone">
+            <i class="bi bi-check-circle-fill"></i>
+            <h3>Request received</h3>
+            <p id="bookDoneText"></p>
+            <small>Demo only: connect a backend to receive real bookings.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SIGN IN MODAL ================= -->
+<div class="modal fade" id="signInModal" tabindex="-1" aria-labelledby="signTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content tp-modal p-4">
+      <div class="d-flex justify-content-between align-items-start mb-3">
+        <h2 class="modal-title" id="signTitle">Welcome back</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="signForm" novalidate>
+        <div class="mb-3"><label class="form-label" for="sEmail">Email</label><input type="email" class="form-control" id="sEmail" required></div>
+        <div class="mb-3"><label class="form-label" for="sPass">Password</label><input type="password" class="form-control" id="sPass" minlength="6" required></div>
+        <button class="btn btn-grad w-100" type="submit">Sign In</button>
+        <p class="small text-muted mt-3 mb-0">Template login screen — hook it up to your own authentication.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+  <div class="toast tp-toast" id="tpToast" role="status" aria-live="polite" data-bs-delay="2600">
+    <div class="toast-body" id="tpToastBody"></div>
+  </div>
+</div>
+
+<script src="js/jquery.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
